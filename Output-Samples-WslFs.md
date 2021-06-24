@@ -1,6 +1,13 @@
+0. file or directory without wsl metadata
+```
+lxssattr temp
+
+[ERROR] LXATTRB or $LXUID + $LXGID + $LXMOD not found.
+```
+
 1. normal file
 ```
-lxssattr D:\ArchWSL\rootf\usr\bin\bash
+lxssattr usr\bin\bash
 $LXUID:                    Uid: (0 / )
 $LXGID:                    Gid: (0 / )
 $LXMOD:                    Mode: 100755 (octal) Access: (0755) -rwxr-xr-x
@@ -8,7 +15,7 @@ $LXMOD:                    Mode: 100755 (octal) Access: (0755) -rwxr-xr-x
 
 2. directory
 ```
-lxssattr D:\ArchWSL\rootfs\home\user1
+lxssattr home\user1
 $LXUID:                    Uid: (1000 / )
 $LXGID:                    Gid: (1000 / )
 $LXMOD:                    Mode: 40700 (octal) Access: (0700) drwx------
@@ -18,7 +25,8 @@ $LXMOD:                    Mode: 40700 (octal) Access: (0700) drwx------
 ```
 ln -s lnx x
 
-lxssattr:
+lxssattr home\user1\lnx
+
 WslFS reparse point:       SYMLINK
 $LXGID:                    Gid: (1000 / )
 $LXUID:                    Uid: (0 / )
@@ -34,11 +42,12 @@ fsutil reparsePoint query:
 0000:  02 00 00 00 78                                    ....x
 ```
 
-4. chr dev
+4. character device
 ```
 sudo mknod devc c  13 14
 
-lxssattr:
+lxssattr home\user1\devc
+
 WslFS reparse point:       CHR
 $LXUID:                    Uid: (0 / )
 $LXGID:                    Gid: (0 / )
@@ -51,9 +60,11 @@ fsutil reparsePoint query:
 重新分析数据长度: 0x0
 ```
 
-5. block dev
+5. block device
 ```
 sudo mknod devb b 37 13
+
+lxssattr home\user1\devb
 
 lxssattr:
 WslFS reparse point:       BLK
@@ -68,9 +79,12 @@ fsutil reparsePoint query:
 重新分析数据长度: 0x0
 ```
 
-6. fifo dev
+6. fifo
 ```
 mknod devp p
+mkfifo devp
+
+lxssattr home\user1\devp
 
 lxssattr:
 WslFS reparse point:       FIFO
@@ -84,9 +98,10 @@ fsutil reparsePoint query:
 重新分析数据长度: 0x0
 ```
 
-7. af_unix socket file https://devblogs.microsoft.com/commandline/windowswsl-interop-with-af_unix/
+7. af_unix socket https://devblogs.microsoft.com/commandline/windowswsl-interop-with-af_unix/
 ```
-lxssattr:
+lxssattr home\user1\af_unix_wsl\server.sock
+
 WslFS reparse point:       AF_UNIX
 $LXUID:                    Uid: (1000 / )
 $LXGID:                    Gid: (1000 / )
