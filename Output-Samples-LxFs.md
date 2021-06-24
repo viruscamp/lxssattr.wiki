@@ -65,6 +65,7 @@ Version:                   1
 Mode:                      20644 (octal)
 Ownership:                 Uid: (0 / ), Gid: (0 / )
 Access:                    (0644) crw-r--r--
+Device type:               0xd, 0xe
 Last status change:        2021-06-24 21:24:24.754282600 +0800
 Last file access:          2021-06-24 21:24:24.754282600 +0800
 Last file modification:    2021-06-24 21:24:24.754282600 +0800
@@ -82,6 +83,7 @@ Version:                   1
 Mode:                      60644 (octal)
 Ownership:                 Uid: (0 / ), Gid: (0 / )
 Access:                    (0644) brw-r--r--
+Device type:               0x25, 0xd
 Last status change:        2021-06-24 21:24:30.867989300 +0800
 Last file access:          2021-06-24 21:24:30.867989300 +0800
 Last file modification:    2021-06-24 21:24:30.867989300 +0800
