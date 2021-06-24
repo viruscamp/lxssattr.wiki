@@ -1,21 +1,21 @@
 1. normal file
-`
+```
 lxssattr D:\ArchWSL\rootf\usr\bin\bash
 $LXUID:                    Uid: (0 / )
 $LXGID:                    Gid: (0 / )
 $LXMOD:                    Mode: 100755 (octal) Access: (0755) -rwxr-xr-x
-`
+```
 
 2. directory
-`
+```
 lxssattr D:\ArchWSL\rootfs\home\user1
 $LXUID:                    Uid: (1000 / )
 $LXGID:                    Gid: (1000 / )
 $LXMOD:                    Mode: 40700 (octal) Access: (0700) drwx------
-`
+```
 
 3. symlink
-`
+```
 ln -s lnx x
 
 lxssattr:
@@ -32,10 +32,10 @@ fsutil reparsePoint query:
 重新分析数据长度: 0x5
 重分析数据:
 0000:  02 00 00 00 78                                    ....x
-`
+```
 
 4. chr dev
-`
+```
 sudo mknod devc c  13 14
 
 lxssattr:
@@ -49,10 +49,10 @@ fsutil reparsePoint query:
 重分析标记值 : 0x80000025
 标记值: Microsoft
 重新分析数据长度: 0x0
-`
+```
 
 5. block dev
-`
+```
 sudo mknod devb b 37 13
 
 lxssattr:
@@ -66,10 +66,10 @@ fsutil reparsePoint query:
 重分析标记值 : 0x80000026
 标记值: Microsoft
 重新分析数据长度: 0x0
-`
+```
 
 6. fifo dev
-`
+```
 mknod devp p
 
 lxssattr:
@@ -82,10 +82,10 @@ fsutil reparsePoint query:
 重分析标记值 : 0x80000024
 标记值: Microsoft
 重新分析数据长度: 0x0
-`
+```
 
 7. af_unix socket file https://devblogs.microsoft.com/commandline/windowswsl-interop-with-af_unix/
-`
+```
 lxssattr:
 WslFS reparse point:       AF_UNIX
 $LXUID:                    Uid: (1000 / )
@@ -96,4 +96,4 @@ fsutil reparsePoint query:
 重分析标记值 : 0x80000023
 标记值: Microsoft
 重新分析数据长度: 0x0
-`
+```
