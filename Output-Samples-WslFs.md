@@ -8,6 +8,7 @@ lxssattr temp
 1. normal file
 ```
 lxssattr usr\bin\bash
+
 $LXUID:                    Uid: (0 / )
 $LXGID:                    Gid: (0 / )
 $LXMOD:                    Mode: 100755 (octal) Access: (0755) -rwxr-xr-x
@@ -16,6 +17,7 @@ $LXMOD:                    Mode: 100755 (octal) Access: (0755) -rwxr-xr-x
 2. directory
 ```
 lxssattr home\user1
+
 $LXUID:                    Uid: (1000 / )
 $LXGID:                    Gid: (1000 / )
 $LXMOD:                    Mode: 40700 (octal) Access: (0700) drwx------
@@ -66,7 +68,6 @@ sudo mknod devb b 37 13
 
 lxssattr home\user1\devb
 
-lxssattr:
 WslFS reparse point:       BLK
 $LXUID:                    Uid: (0 / )
 $LXGID:                    Gid: (0 / )
@@ -86,7 +87,6 @@ mkfifo devp
 
 lxssattr home\user1\devp
 
-lxssattr:
 WslFS reparse point:       FIFO
 $LXUID:                    Uid: (1000 / )
 $LXGID:                    Gid: (1000 / )
